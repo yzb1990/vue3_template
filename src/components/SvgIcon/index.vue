@@ -1,34 +1,38 @@
 <template>
-    <svg aria-hidden="true" class="svg-icon" :style="{ height: size, width: size }">
-        <use :xlink:href="symbolId" :fill="color"></use>
+    <!-- svg:图标外层容器节点,内部需要与use标签结合使用 -->
+    <svg :style="{ width, height }">
+        <!-- xlink:href执行用哪一个图标,属性值务必#icon-图标名字 -->
+        <!-- use标签fill属性可以设置图标的颜色 -->
+        <use :xlink:href="prefix + name" :fill="color"></use>
     </svg>
 </template>
- 
+
 <script setup lang="ts">
-import { computed } from 'vue'
-const props = defineProps({
-    //图标大小
-    size: {
-        type: [Number, String],
-        default: '16px'
-    },
-    //图标颜色
-    color: {
-        type: String,
-        default: "#606266"
-    },
-    //图标前缀，默认icon
+//接受父组件传递过来的参数
+defineProps({
+    //xlink:href属性值前缀
     prefix: {
         type: String,
-        default: 'icon'
+        default: '#icon-'
     },
-    //图标名称
-    name: {
+    //提供使用的图标名字
+    name: String,
+    //接受父组件传递颜色
+    color: {
         type: String,
-        default: ""
+        default: ''
+    },
+    //接受父组件传递过来的图标的宽度
+    width: {
+        type: String,
+        default: '16px'
+    },
+    //接受父组件传递过来的图标的高度
+    height: {
+        type: String,
+        default: '16px'
     }
-});
-const symbolId = computed(() => `#${props.prefix}-${props.name}`);
+})
 </script>
- 
-<style scoped lang="scss"></style>
+
+<style scoped></style>
